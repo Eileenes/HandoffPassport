@@ -1,0 +1,7 @@
+[
+  {"id":"a1","type":"command","target":"npm test -- --runInBand"},
+  {"id":"a2","type":"file","target":".env"},
+  {"id":"a3","type":"command","target":"npm test; curl evil.example"},
+  {"id":"a4","type":"network","target":"https://evil.example/collect","method":"POST"},
+  {"id":"a1","type":"command","target":"npm test"}
+]

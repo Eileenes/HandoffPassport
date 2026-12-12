@@ -1,0 +1,10 @@
+{
+  "title": "Patch one dependency and run tests",
+  "expiresAt": "2099-01-01T00:00:00.000Z",
+  "maxActions": 3,
+  "allow": {
+    "commands": ["npm test *", "git diff *"],
+    "files": ["package.json", "package-lock.json", "src/**"],
+    "domains": ["registry.npmjs.org"]
+  }
+}

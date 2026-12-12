@@ -1,0 +1,16 @@
+services:
+  handoffpassport:
+    build: .
+    ports:
+      - "7410:7410"
+    environment:
+      PORT: 7410
+      HOST: 0.0.0.0
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped

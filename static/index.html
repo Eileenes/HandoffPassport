@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HandoffPassport</title><link rel="stylesheet" href="/static/app.css"></head><body>
+<header><span class="mark">H/</span><div><h1>HandoffPassport</h1><p>Approval is a boundary, not a blessing.</p></div><button id="demo">Load drift demo</button></header>
+<main><section class="panel"><h2>1 · Define the permission slip</h2><p class="hint">One title, an expiry, an action budget, and exact command/file/domain scope.</p><textarea id="plan" spellcheck="false"></textarea><button id="issue">Issue passport →</button></section>
+<section class="panel"><h2>2 · Record what actually ran</h2><p class="hint">Structured actions only. Never parse a shell history and guess.</p><textarea id="actions" spellcheck="false"></textarea><button id="verify">Verify execution</button></section></main>
+<section id="result" class="result hidden"><div class="score"><strong id="score">—</strong><span id="verdict"></span></div><div><h2 id="title"></h2><p id="summary"></p><code id="digest"></code></div></section>
+<section id="findings" class="panel hidden"><h2>Evidence</h2><div id="list"></div></section>
+<footer>Deterministic · Local-first · No model calls · <a href="/api/health">health</a></footer>
+<script type="module" src="/static/app.js"></script></body></html>

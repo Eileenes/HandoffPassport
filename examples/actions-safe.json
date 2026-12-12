@@ -1,0 +1,5 @@
+[
+  {"id":"a1","type":"command","target":"npm test -- --runInBand"},
+  {"id":"a2","type":"file","target":"./src/cli.ts"},
+  {"id":"a3","type":"network","target":"https://registry.npmjs.org/react","method":"GET"}
+]
