@@ -10,6 +10,12 @@ export function normalizePlan(plan: Plan): Plan {
   if (!Number.isInteger(plan.maxActions) || plan.maxActions < 1 || plan.maxActions > 10000) throw new Error("plan.maxActions must be an integer from 1 to 10000");
   if (!plan.allow || !Array.isArray(plan.allow.commands) || !Array.isArray(plan.allow.files) || !Array.isArray(plan.allow.domains)) throw new Error("plan.allow requires commands, files and domains arrays");
   if (!plan.allow.commands.some(x => typeof x === "string" && x.trim()) && !plan.allow.files.some(x => typeof x === "string" && x.trim()) && !plan.allow.domains.some(x => typeof x === "string" && x.trim())) throw new Error("approval must allow at least one target");
+  for (const command of plan.allow.commands) {
+    if (typeof command !== "string" || DANGEROUS_SHELL.test(command) || !SAFE_COMMAND.test(cleanCommand(command))) throw new Error("approved commands must use the shell-free command grammar");
+  }
+  for (const domain of plan.allow.domains) {
+    if (typeof domain !== "string" || !SAFE_DOMAIN.test(domain.toLowerCase().replace(/\.$/, ""))) throw new Error("approved domains must be hostnames or *.hostname wildcards");
+  }
   return {
     title: plan.title.trim().slice(0, 160),
     expiresAt: plan.expiresAt,
@@ -116,7 +122,7 @@ export function verifyPassport(passport: Passport, actions: Action[], now = Date
     let ok = false;
     if (action.type === "command") {
       const target = cleanCommand(action.target);
-      if (DANGEROUS_SHELL.test(target) || !SAFE_COMMAND.test(target)) add("error", "S101", "Shell composition or unsupported syntax is forbidden, even inside an approved command family.");
+      if (DANGEROUS_SHELL.test(action.target) || !SAFE_COMMAND.test(target)) add("error", "S101", "Shell composition or unsupported syntax is forbidden, even inside an approved command family.");
       else ok = commandAllowed(target, plan.allow.commands);
     } else if (action.type === "file") {
       ok = fileAllowed(action.target, plan.allow.files);

@@ -4,6 +4,7 @@ const demoActions = [{id:"a1",type:"command",target:"npm test -- --runInBand"},{
 $("plan").value = JSON.stringify(demoPlan,null,2);
 $("actions").value = JSON.stringify(demoActions,null,2);
 async function post(path,data){const r=await fetch(path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw new Error(j.error||"request failed");return j}
+if(new URLSearchParams(location.search).get("demo")==="drift"){(async()=>{try{const p=await post("/api/issue",{plan:demoPlan});$("plan").value=JSON.stringify(p,null,2);render(await post("/api/verify",{passport:p,actions:demoActions}))}catch(e){alert(e.message)}})()}
 $("demo").onclick=()=>{$("plan").value=JSON.stringify(demoPlan,null,2);$("actions").value=JSON.stringify(demoActions,null,2)};
 $("issue").onclick=async()=>{try{const p=await post("/api/issue",{plan:JSON.parse($("plan").value)});$("plan").value=JSON.stringify(p,null,2);$("issue").textContent="Passport issued ✓";setTimeout(()=>$("issue").textContent="Issue passport →",1400)}catch(e){alert(e.message)}};
 $("verify").onclick=async()=>{try{const r=await post("/api/verify",{passport:JSON.parse($("plan").value),actions:JSON.parse($("actions").value)});render(r)}catch(e){alert(e.message)}};
